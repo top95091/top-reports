@@ -38,12 +38,21 @@ header p{margin:0;color:#ccc;font-size:14px}
 .sub .lbl{font-size:13px;color:var(--t2);font-weight:500}
 label.f{display:block;font-size:13.5px;color:var(--t2);margin:12px 0 5px;font-weight:500}
 label.f:first-child{margin-top:0}
-input[type=text],input[type=tel],input[type=date],textarea{width:100%;font:inherit;font-size:16px;color:var(--k);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
+input[type=text],input[type=tel],input[type=date],textarea,select{width:100%;font:inherit;font-size:16px;color:var(--k);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
 input:focus,textarea:focus{outline:none;border-color:var(--g)}
 textarea{min-height:72px;resize:vertical}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .period{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}
 .period span{color:var(--t3)}
+.ym{display:grid;grid-template-columns:38px 1fr 1fr;gap:6px;align-items:center;margin-top:6px}
+.ym:first-of-type{margin-top:0}
+.ym b{font-size:13px;color:var(--t2);font-weight:500}
+select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:30px}
+select:focus{outline:none;border-color:var(--g)}
+.hist.err{border-color:var(--red);box-shadow:0 0 0 3px var(--redl)}
+.hist .need{display:none;color:var(--red);font-size:13px;margin-top:10px}
+.hist.err .need{display:block}
+.saved{background:var(--gl);border-radius:12px;padding:12px 14px;color:var(--gd);font-weight:700;font-size:14.5px;text-align:center;margin-top:6px}
 .consent{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
 .consent input{width:22px;height:22px;accent-color:var(--gd);flex:none;margin-top:2px}
 .consent small{display:block;color:var(--t3);font-size:12.5px;margin-top:2px}
@@ -163,7 +172,7 @@ footer b{color:var(--k)}
 </form>
 
 <div id="done">
-  <div class="ok"><div class="ic">✓</div><h2>작성이 완료되었습니다</h2><p>아래 <b>[담당자에게 보내기]</b>를 눌러 전송해 주세요.</p></div>
+  <div class="ok"><div class="ic">✓</div><h2>작성이 완료되었습니다</h2><p id="okp">아래 <b>[담당자에게 보내기]</b>를 눌러 전송해 주세요.</p></div>
   <button type="button" class="btn g" id="sendSms">📩 담당자에게 문자로 보내기</button>
   <button type="button" class="btn o" id="copy" style="margin-top:10px">📋 내용 복사 (카톡에 붙여넣기)</button>
   <div class="msg" id="msg2" style="color:var(--gd)"></div>
@@ -182,7 +191,8 @@ footer b{color:var(--k)}
   <label class="f">병명</label><input type="text" data-k="name" placeholder="예: 위염, 고혈압">
   <label class="f">치료병원</label><input type="text" data-k="hosp" placeholder="병원 이름">
   <label class="f">치료기간</label>
-  <div class="period"><input type="text" data-k="from" placeholder="2024년 3월" inputmode="text"><span>~</span><input type="text" data-k="to" placeholder="2024년 5월"></div>
+  <div class="ym"><b>시작</b><select data-k="fy"></select><select data-k="fm"></select></div>
+  <div class="ym"><b>종료</b><select data-k="ty"></select><select data-k="tm"></select></div>
   <div class="row">
     <div><label class="f">재발경험</label><div class="yn" style="margin-top:0" data-r="relapse"><label class="opt"><input type="radio" value="있음"><span>있음</span></label><label class="opt"><input type="radio" value="없음"><span>없음</span></label></div></div>
     <div><label class="f">완치여부</label><div class="yn" style="margin-top:0" data-r="cured"><label class="opt"><input type="radio" value="예"><span>예</span></label><label class="opt"><input type="radio" value="아니오"><span>아니오</span></label></div></div>
@@ -190,12 +200,13 @@ footer b{color:var(--k)}
   <label class="f">치료내용 (모두 선택)</label>
   <div class="chips" style="margin-top:0" data-m="kind" data-o="치료|투약|입원|수술|정밀검사"></div>
   <label class="f">치료상세</label><textarea data-k="detail" placeholder="수술명, 복용 중인 약, 검사 결과 등"></textarea>
+  <div class="need">병원·치료기간·재발경험·완치여부·치료내용을 모두 입력해 주세요.</div>
 </div>
 </template>
 
 <script>
-/* 노션 자동 저장용 중계소 주소 (연결 전에는 비워둠 → 문자/복사로 전달) */
-const WORKER_URL = "";
+/* 노션 자동 저장용 중계소(구글 Apps Script) 주소 */
+const WORKER_URL = "https://script.google.com/macros/s/AKfycbznHYDul0wuEskmKMLLjBX2cl9LpNbiyRBLFIj3A4-vss7FBOhkUmcYnDTVNmz31YvZ/exec";
 const AGENT_PHONE = "01048603087";
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -230,10 +241,32 @@ function refresh(){
 form.addEventListener('change', e=>{ refresh(); const c=e.target.closest('.card'); if(c) c.classList.remove('err'); });
 
 function renum(){ $$('#hists .hist').forEach((h,i)=>h.querySelector('h3').textContent=`병명 (${i+1})`); $('#addH').style.display = $('#hists').children.length>=4?'none':''; }
+const NOWY=new Date().getFullYear();
+function fillYM(n){
+  const yrs=[]; for(let y=NOWY;y>=NOWY-20;y--) yrs.push(y);
+  const opt=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;return o;};
+  n.querySelectorAll('[data-k="fy"],[data-k="ty"]').forEach(s=>{
+    s.appendChild(opt('','년도'));
+    if(s.dataset.k==='ty') s.appendChild(opt('현재','현재 치료중'));
+    yrs.forEach(y=>s.appendChild(opt(y,y+'년')));
+    s.appendChild(opt('기억안남','기억 안 남'));
+  });
+  n.querySelectorAll('[data-k="fm"],[data-k="tm"]').forEach(s=>{
+    s.appendChild(opt('','월'));
+    for(let m=1;m<=12;m++) s.appendChild(opt(m,m+'월'));
+    s.appendChild(opt('?','모름'));
+  });
+  const ty=n.querySelector('[data-k="ty"]'), tm=n.querySelector('[data-k="tm"]');
+  ty.addEventListener('change',()=>{ const cur=ty.value==='현재'; tm.disabled=cur; if(cur) tm.value=''; });
+  n.querySelector('[data-k="fy"]').addEventListener('change',e=>{ const fm=n.querySelector('[data-k="fm"]'); fm.disabled=e.target.value==='기억안남'; if(fm.disabled) fm.value=''; });
+  ty.addEventListener('change',()=>{ if(ty.value==='기억안남'){tm.disabled=true;tm.value='';} });
+}
+const ymText=(y,m)=> !y?'':(y==='현재'?'현재(치료중)':(y==='기억안남'?'기억 안 남':(y+'년'+(m&&m!=='?'?' '+m+'월':''))));
 function addHist(){
   if($('#hists').children.length>=4) return;
   const n=$('#hT').content.firstElementChild.cloneNode(true);
-  buildChips(n);
+  buildChips(n); fillYM(n);
+  n.addEventListener('input',()=>n.classList.remove('err')); n.addEventListener('change',()=>n.classList.remove('err'));
   n.querySelector('.del').onclick=()=>{ n.remove(); renum(); };
   $('#hists').appendChild(n); renum();
 }
@@ -243,7 +276,9 @@ function hists(){
   return $$('#hists .hist').map(h=>{
     const g=k=>h.querySelector(`[data-k="${k}"]`).value.trim();
     const r=k=>(h.querySelector(`[data-r="${k}"] input:checked`)||{}).value||'';
-    return {name:g('name'),hosp:g('hosp'),from:g('from'),to:g('to'),relapse:r('relapse'),cured:r('cured'),kind:picked(h.querySelector('[data-m="kind"]')),detail:g('detail')};
+    const fy=g('fy'),fm=g('fm'),ty=g('ty'),tm=g('tm');
+    const ok = !!(g('hosp') && fy && (fm||fy==='기억안남') && ty && (tm||ty==='현재'||ty==='기억안남') && r('relapse') && r('cured') && picked(h.querySelector('[data-m="kind"]')).length);
+    return {el:h,ok,name:g('name'),hosp:g('hosp'),from:ymText(fy,fm),to:ymText(ty,tm),relapse:r('relapse'),cured:r('cured'),kind:picked(h.querySelector('[data-m="kind"]')),detail:g('detail')};
   }).filter(x=>x.name);
 }
 function data(){
@@ -298,11 +333,27 @@ $('#submit').onclick = async ()=>{
     ($('.card.err')||document.body).scrollIntoView({behavior:'smooth',block:'center'}); return;
   }
   if(anyYes() && !d.history.length){ $('#msg').textContent='‘예’가 있으면 병명을 1개 이상 적어주세요.'; $('#histWrap').scrollIntoView({behavior:'smooth'}); return; }
+  const badH=d.history.filter(h=>!h.ok);
+  if(badH.length){ badH.forEach(h=>h.el.classList.add('err')); $('#msg').textContent='병명 칸의 빈 항목을 채워주세요.'; badH[0].el.scrollIntoView({behavior:'smooth',block:'center'}); return; }
   if(!form.elements.truth.checked){ $('#msg').textContent='‘사실대로 작성했습니다’에 체크해 주세요.'; return; }
   $('#msg').textContent='';
   lastText=text(d);
-  if(WORKER_URL){
-    try{ await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}); }catch(e){}
+  let saved=false;
+  if(WORKER_URL && !WORKER_URL.startsWith('__')){
+    const btn=$('#submit'); btn.disabled=true; btn.textContent='전송 중…';
+    const payload=Object.assign({},d,{history:d.history.map(({el,ok,...h})=>h),text:lastText});
+    try{
+      const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+      const j=await r.json(); saved=!!j.ok;
+    }catch(e){ saved=false; }
+    btn.disabled=false; btn.textContent='제출하기';
+  }
+  if(saved){
+    $('#okp').innerHTML='담당자에게 <b>자동으로 전달</b>되었습니다.<br>확인 후 연락드리겠습니다.';
+    $('#sendSms').style.display='none'; $('#copy').style.display='none';
+  }else{
+    $('#okp').innerHTML='자동 전송이 되지 않았습니다.<br>아래 <b>[담당자에게 문자로 보내기]</b>를 눌러 전송해 주세요.';
+    $('#sendSms').style.display=''; $('#copy').style.display='';
   }
   $('#sum').textContent=lastText;
   form.style.display='none'; $('#done').classList.add('on'); window.scrollTo({top:0,behavior:'smooth'});
