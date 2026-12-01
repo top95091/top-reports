@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>병력 고지 사전 확인서 | 탑재무설계</title>
+<meta name="description" content="보험 가입 전 계약 전 알릴 의무(병력) 1~5번 사전 확인서">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--g:#8DC63F;--gd:#6FA22C;--gl:#F1F8E7;--k:#111;--t2:#555;--t3:#888;--line:#E3E3E3;--bg:#FAFAF8;--red:#D94A4A;--redl:#FDEEEE}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--k);font-family:'Noto Sans KR',system-ui,sans-serif;font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%;word-break:keep-all}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 120px}
+header{background:var(--k);color:#fff;padding:28px 20px 24px;margin:0 -16px 20px}
+header .in{max-width:640px;margin:0 auto}
+.brow{font-size:11px;letter-spacing:.22em;color:var(--g);font-weight:700}
+h1{font-size:24px;font-weight:900;margin:6px 0 6px;line-height:1.35}
+header p{margin:0;color:#ccc;font-size:14px}
+.notice{background:#fff;border-left:4px solid var(--g);border-radius:10px;padding:14px 16px;font-size:14px;color:var(--t2);margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.notice b{color:var(--k)}
+.notice ol{margin:6px 0 0;padding-left:18px}
+.sec{font-size:13px;font-weight:900;letter-spacing:.06em;color:var(--gd);margin:28px 0 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
+.card.err{border-color:var(--red);box-shadow:0 0 0 3px var(--redl)}
+.qn{display:inline-block;background:var(--k);color:#fff;font-weight:900;font-size:13px;border-radius:6px;padding:1px 9px;margin-bottom:8px}
+.q{font-weight:700;font-size:16.5px;line-height:1.55;margin:0 0 6px}
+.note{font-size:13px;color:var(--t3);margin:4px 0 0}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:block;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:11px 8px;font-weight:700;cursor:pointer;background:#fff;transition:.12s}
+.opt input:checked+span{border-color:var(--g);background:var(--gl);color:var(--gd)}
+.opt.yes input:checked+span{border-color:var(--red);background:var(--redl);color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chips .opt span{padding:7px 13px;border-radius:999px;font-size:14px;font-weight:500}
+.sub{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.sub.on{display:block}
+.sub .lbl{font-size:13px;color:var(--t2);font-weight:500}
+label.f{display:block;font-size:13.5px;color:var(--t2);margin:12px 0 5px;font-weight:500}
+label.f:first-child{margin-top:0}
+input[type=text],input[type=tel],input[type=date],textarea{width:100%;font:inherit;font-size:16px;color:var(--k);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
+input:focus,textarea:focus{outline:none;border-color:var(--g)}
+textarea{min-height:72px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.period{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}
+.period span{color:var(--t3)}
+.consent{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.consent input{width:22px;height:22px;accent-color:var(--gd);flex:none;margin-top:2px}
+.consent small{display:block;color:var(--t3);font-size:12.5px;margin-top:2px}
+.hist{border:1.5px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:#fff;position:relative}
+.hist h3{margin:0 0 4px;font-size:16px;font-weight:900}
+.hist .del{position:absolute;top:12px;right:12px;border:none;background:none;color:var(--t3);font:inherit;font-size:13px;cursor:pointer}
+.add{width:100%;border:1.5px dashed var(--g);background:#fff;color:var(--gd);font:inherit;font-weight:700;border-radius:12px;padding:13px;cursor:pointer}
+#histWrap{display:none}
+#histWrap.on{display:block}
+.btn{display:block;width:100%;border:none;background:var(--k);color:#fff;font:inherit;font-weight:900;font-size:17px;border-radius:12px;padding:16px;cursor:pointer;margin-top:24px}
+.btn.g{background:var(--g);color:#0d1a04}
+.btn.o{background:#fff;color:var(--k);border:1.5px solid var(--k)}
+.msg{color:var(--red);font-size:14px;margin-top:10px;text-align:center;min-height:1px}
+#done{display:none}
+#done.on{display:block}
+.sum{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;white-space:pre-wrap;font-size:14.5px;line-height:1.7}
+.ok{text-align:center;padding:28px 0 8px}
+.ok .ic{width:56px;height:56px;border-radius:50%;background:var(--g);color:#fff;font-size:30px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+.ok h2{margin:12px 0 4px;font-size:21px}
+.ok p{margin:0;color:var(--t2);font-size:14.5px}
+footer{text-align:center;color:var(--t3);font-size:12.5px;margin-top:36px;line-height:1.8}
+footer b{color:var(--k)}
+.hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="in">
+  <div class="brow">T.O.P FINANCIAL PLANNING</div>
+  <h1>병력 고지 사전 확인서</h1>
+  <p>보험사 청약서 「계약 전 알릴 의무」 1~5번 · 약 3분</p>
+</div></header>
+
+<div class="notice">
+  <ol>
+    <li><b>있는 그대로</b> 적어주세요. 사실과 다르면 보험금을 못 받거나 계약이 해지될 수 있습니다.</li>
+    <li>1~5번이 모두 <b>‘아니오’</b>면 병력 기재란 없이 바로 제출하시면 됩니다.</li>
+    <li>이 확인서는 <b>사전 준비용</b>입니다. 실제 고지는 보험사 청약서에 본인이 직접 해야 효력이 있습니다.</li>
+  </ol>
+</div>
+
+<form id="f" novalidate onsubmit="return false">
+<input class="hp" type="text" name="hp" tabindex="-1" aria-hidden="true" autocomplete="off">
+
+<div class="sec">STEP 1 · 동의와 기본 정보</div>
+<div class="card" data-req="consent">
+  <label class="consent"><input type="checkbox" name="c1"><span><b>[필수] 개인정보 수집·이용 동의</b><small>성명·생년월일·연락처 / 보험 가입 상담·청약 준비 목적 / 상담 종료 후 1년 보유(요청 시 즉시 삭제) / 제3자 제공 없음</small></span></label>
+  <div style="height:12px"></div>
+  <label class="consent"><input type="checkbox" name="c2"><span><b>[필수] 건강정보(민감정보) 수집·이용 별도 동의</b><small>질병·치료·투약 정보 / 계약 전 알릴 의무 사전 확인 목적 / 거부할 수 있으나 거부 시 사전 확인을 진행할 수 없습니다</small></span></label>
+</div>
+<div class="card" data-req="basic">
+  <label class="f">보험 받으실 분(피보험자) 성함</label>
+  <input type="text" name="name" placeholder="홍길동" autocomplete="name">
+  <div class="row">
+    <div><label class="f">생년월일</label><input type="date" name="birth"></div>
+    <div><label class="f">연락처</label><input type="tel" name="phone" placeholder="010-0000-0000" autocomplete="tel"></div>
+  </div>
+</div>
+
+<div class="sec">STEP 2 · 건강 질문 (해당란에 표시)</div>
+
+<div class="card" data-q="q1">
+  <span class="qn">1</span>
+  <p class="q">최근 <u>3개월 이내</u>에 의사로부터 진찰 또는 검사(건강검진 포함)를 통하여 다음과 같은 의료행위를 받은 사실이 있습니까?</p>
+  <p class="note">※ 질병의심소견: 의사로부터 진단서 또는 소견서를 발급받은 경우<br>※ 투약: 의사가 약을 처방한 경우 (실제로 약을 사지 않았어도 해당)</p>
+  <div class="yn"><label class="opt yes"><input type="radio" name="q1" value="예"><span>예</span></label><label class="opt"><input type="radio" name="q1" value="아니오"><span>아니오</span></label></div>
+  <div class="sub"><div class="lbl">해당하는 것 모두 선택</div><div class="chips" data-m="q1d" data-o="질병확정진단|질병의심소견|치료|입원|수술(제왕절개포함)|투약"></div></div>
+</div>
+
+<div class="card" data-q="q2">
+  <span class="qn">2</span>
+  <p class="q">최근 <u>3개월 이내</u>에 마약을 사용하거나 혈압강하제, 신경안정제, 수면제, 각성제(흥분제), 진통제 등 약물을 상시 복용한 사실이 있습니까?</p>
+  <p class="note">※ 혈압강하제: 혈압을 내리게 하는 의약품 / 각성제: 신경계를 흥분시켜 잠이 오는 것을 억제하는 의약품</p>
+  <div class="yn"><label class="opt yes"><input type="radio" name="q2" value="예"><span>예</span></label><label class="opt"><input type="radio" name="q2" value="아니오"><span>아니오</span></label></div>
+</div>
+
+<div class="card" data-q="q3">
+  <span class="qn">3</span>
+  <p class="q">최근 <u>1년 이내</u>에 의사로부터 진찰 또는 검사를 통하여 추가검사(재검사)를 받은 사실이 있습니까?</p>
+  <div class="yn"><label class="opt yes"><input type="radio" name="q3" value="예"><span>예</span></label><label class="opt"><input type="radio" name="q3" value="아니오"><span>아니오</span></label></div>
+</div>
+
+<div class="card" data-q="q4">
+  <span class="qn">4</span>
+  <p class="q">최근 <u>5년 이내</u>에 의사로부터 진찰 또는 검사를 통하여 다음과 같은 의료행위를 받은 사실이 있습니까?</p>
+  <p class="note">※ ‘계속하여’란 같은 원인으로 치료 시작 후 완료일까지 실제 치료·투약 받은 일수</p>
+  <div class="yn"><label class="opt yes"><input type="radio" name="q4" value="예"><span>예</span></label><label class="opt"><input type="radio" name="q4" value="아니오"><span>아니오</span></label></div>
+  <div class="sub"><div class="lbl">해당하는 것 모두 선택</div><div class="chips" data-m="q4d" data-o="입원|수술(제왕절개포함)|계속하여 7일 이상 치료|계속하여 30일 이상 투약"></div></div>
+</div>
+
+<div class="card" data-q="q5">
+  <span class="qn">5</span>
+  <p class="q">최근 <u>5년 이내</u>에 아래 11대 질병으로 의사로부터 진찰 또는 검사를 통하여 다음과 같은 의료행위를 받은 사실이 있습니까?</p>
+  <p class="note">암 · 백혈병 · 고혈압 · 협심증 · 심근경색 · 심장판막증 · 간경화증 · 뇌졸중증(뇌출혈·뇌경색) · 당뇨병 · 에이즈(AIDS) 및 HIV 보균 · 직장 또는 항문관련 질환<br>※ 직장·항문관련 질환은 실손의료보험 가입 시에만 기재</p>
+  <div class="yn"><label class="opt yes"><input type="radio" name="q5" value="예"><span>예</span></label><label class="opt"><input type="radio" name="q5" value="아니오"><span>아니오</span></label></div>
+  <div class="sub">
+    <div class="lbl">질병 (모두 선택)</div>
+    <div class="chips" data-m="q5d" data-o="암|백혈병|고혈압|협심증|심근경색|심장판막증|간경화증|뇌졸중증|당뇨병|에이즈·HIV|직장·항문관련 질환"></div>
+    <div class="lbl" style="margin-top:12px">의료행위 (모두 선택)</div>
+    <div class="chips" data-m="q5a" data-o="질병확정진단|치료|입원|수술|투약"></div>
+  </div>
+</div>
+
+<div id="histWrap">
+  <div class="sec">STEP 3 · 병력 기재 (‘예’인 경우)</div>
+  <p class="note" style="margin:-4px 0 12px">1~5번 중 ‘예’인 항목의 병명, 치료기간, 치료내용, 치료병원, 재발경험, 완치여부를 적어주세요. 기억나지 않으면 대략 적어도 됩니다.</p>
+  <div id="hists"></div>
+  <button type="button" class="add" id="addH">+ 병명 추가 (최대 4개)</button>
+</div>
+
+<div class="card" style="margin-top:24px">
+  <label class="consent"><input type="checkbox" name="truth"><span><b>위 내용은 사실대로 작성했습니다.</b></span></label>
+</div>
+
+<button type="button" class="btn" id="submit">제출하기</button>
+<div class="msg" id="msg"></div>
+</form>
+
+<div id="done">
+  <div class="ok"><div class="ic">✓</div><h2>작성이 완료되었습니다</h2><p>아래 <b>[담당자에게 보내기]</b>를 눌러 전송해 주세요.</p></div>
+  <button type="button" class="btn g" id="sendSms">📩 담당자에게 문자로 보내기</button>
+  <button type="button" class="btn o" id="copy" style="margin-top:10px">📋 내용 복사 (카톡에 붙여넣기)</button>
+  <div class="msg" id="msg2" style="color:var(--gd)"></div>
+  <div class="sec">작성하신 내용</div>
+  <div class="sum" id="sum"></div>
+  <button type="button" class="btn o" id="edit" style="margin-top:12px">← 수정하기</button>
+</div>
+
+<footer><b>탑재무설계 · 고영권 컨설턴트</b><br>T.O.P Financial Planning · 010-4860-3087</footer>
+</div>
+
+<template id="hT">
+<div class="hist">
+  <button type="button" class="del">삭제</button>
+  <h3></h3>
+  <label class="f">병명</label><input type="text" data-k="name" placeholder="예: 위염, 고혈압">
+  <label class="f">치료병원</label><input type="text" data-k="hosp" placeholder="병원 이름">
+  <label class="f">치료기간</label>
+  <div class="period"><input type="text" data-k="from" placeholder="2024년 3월" inputmode="text"><span>~</span><input type="text" data-k="to" placeholder="2024년 5월"></div>
+  <div class="row">
+    <div><label class="f">재발경험</label><div class="yn" style="margin-top:0" data-r="relapse"><label class="opt"><input type="radio" value="있음"><span>있음</span></label><label class="opt"><input type="radio" value="없음"><span>없음</span></label></div></div>
+    <div><label class="f">완치여부</label><div class="yn" style="margin-top:0" data-r="cured"><label class="opt"><input type="radio" value="예"><span>예</span></label><label class="opt"><input type="radio" value="아니오"><span>아니오</span></label></div></div>
+  </div>
+  <label class="f">치료내용 (모두 선택)</label>
+  <div class="chips" style="margin-top:0" data-m="kind" data-o="치료|투약|입원|수술|정밀검사"></div>
+  <label class="f">치료상세</label><textarea data-k="detail" placeholder="수술명, 복용 중인 약, 검사 결과 등"></textarea>
+</div>
+</template>
+
+<script>
+/* 노션 자동 저장용 중계소 주소 (연결 전에는 비워둠 → 문자/복사로 전달) */
+const WORKER_URL = "";
+const AGENT_PHONE = "01048603087";
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const form = $('#f');
+let uid = 0;
+
+function buildChips(root){
+  root.querySelectorAll('[data-o]').forEach(box=>{
+    if(box.dataset.ready) return; box.dataset.ready=1;
+    const nm = 'm'+(uid++);
+    box.dataset.o.split('|').forEach(v=>{
+      const l=document.createElement('label'); l.className='opt';
+      l.innerHTML='<input type="checkbox"><span></span>';
+      l.querySelector('input').value=v; l.querySelector('input').name=nm; l.querySelector('span').textContent=v;
+      box.appendChild(l);
+    });
+  });
+  root.querySelectorAll('[data-r]').forEach(box=>{
+    const nm='r'+(uid++); box.querySelectorAll('input').forEach(i=>i.name=nm);
+  });
+}
+const picked = box => box ? [...box.querySelectorAll('input:checked')].map(i=>i.value) : [];
+const radio = n => (form.querySelector(`input[name="${n}"]:checked`)||{}).value || '';
+const Q = ['q1','q2','q3','q4','q5'];
+const anyYes = () => Q.some(q=>radio(q)==='예');
+
+function refresh(){
+  Q.forEach(q=>{ const s=$(`[data-q="${q}"] .sub`); if(s) s.classList.toggle('on', radio(q)==='예'); });
+  $('#histWrap').classList.toggle('on', anyYes());
+  if(anyYes() && !$('#hists').children.length) addHist();
+}
+form.addEventListener('change', e=>{ refresh(); const c=e.target.closest('.card'); if(c) c.classList.remove('err'); });
+
+function renum(){ $$('#hists .hist').forEach((h,i)=>h.querySelector('h3').textContent=`병명 (${i+1})`); $('#addH').style.display = $('#hists').children.length>=4?'none':''; }
+function addHist(){
+  if($('#hists').children.length>=4) return;
+  const n=$('#hT').content.firstElementChild.cloneNode(true);
+  buildChips(n);
+  n.querySelector('.del').onclick=()=>{ n.remove(); renum(); };
+  $('#hists').appendChild(n); renum();
+}
+$('#addH').onclick=addHist;
+
+function hists(){
+  return $$('#hists .hist').map(h=>{
+    const g=k=>h.querySelector(`[data-k="${k}"]`).value.trim();
+    const r=k=>(h.querySelector(`[data-r="${k}"] input:checked`)||{}).value||'';
+    return {name:g('name'),hosp:g('hosp'),from:g('from'),to:g('to'),relapse:r('relapse'),cured:r('cured'),kind:picked(h.querySelector('[data-m="kind"]')),detail:g('detail')};
+  }).filter(x=>x.name);
+}
+function data(){
+  const v=n=>(form.elements[n].value||'').trim();
+  const d={name:v('name'),birth:v('birth'),phone:v('phone'),c1:form.elements.c1.checked,c2:form.elements.c2.checked,hp:v('hp')};
+  Q.forEach(q=>d[q]=radio(q));
+  d.q1d=picked($('[data-m="q1d"]')); d.q4d=picked($('[data-m="q4d"]'));
+  d.q5d=picked($('[data-m="q5d"]')); d.q5a=picked($('[data-m="q5a"]'));
+  d.history = anyYes()? hists() : [];
+  return d;
+}
+function check(d){
+  const bad=[];
+  if(!d.c1||!d.c2) bad.push('consent');
+  if(!d.name||!d.birth||!/^01\d-?\d{3,4}-?\d{4}$/.test(d.phone)) bad.push('basic');
+  Q.forEach(q=>{ if(!d[q]) bad.push(q); });
+  return bad;
+}
+function text(d){
+  const L=[];
+  L.push('[병력 고지 사전 확인서] 탑재무설계');
+  L.push(`피보험자: ${d.name} (${d.birth}) / ${d.phone}`);
+  L.push('');
+  const t={q1:'1. 3개월 내 진찰·검사 후 의료행위',q2:'2. 3개월 내 약물 상시복용',q3:'3. 1년 내 추가검사(재검사)',q4:'4. 5년 내 입원·수술·7일↑치료·30일↑투약',q5:'5. 5년 내 11대 질병'};
+  Q.forEach(q=>{
+    let s=`${t[q]}: ${d[q]}`;
+    if(q==='q1'&&d.q1d.length) s+=` (${d.q1d.join(', ')})`;
+    if(q==='q4'&&d.q4d.length) s+=` (${d.q4d.join(', ')})`;
+    if(q==='q5'&&(d.q5d.length||d.q5a.length)) s+=` (질병: ${d.q5d.join(', ')||'-'} / 의료행위: ${d.q5a.join(', ')||'-'})`;
+    L.push(s);
+  });
+  d.history.forEach((h,i)=>{
+    L.push('');
+    L.push(`■ 병명(${i+1}) ${h.name}`);
+    L.push(`- 치료병원: ${h.hosp||'-'}`);
+    L.push(`- 치료기간: ${h.from||'?'} ~ ${h.to||'?'}`);
+    L.push(`- 재발경험: ${h.relapse||'-'} / 완치여부: ${h.cured||'-'}`);
+    L.push(`- 치료내용: ${h.kind.join(', ')||'-'}`);
+    if(h.detail) L.push(`- 치료상세: ${h.detail}`);
+  });
+  L.push(''); L.push('※ 개인정보·건강정보 수집·이용에 동의하였으며 사실대로 작성함');
+  return L.join('\n');
+}
+
+let lastText='';
+$('#submit').onclick = async ()=>{
+  const d=data(); const bad=check(d);
+  $$('.card').forEach(c=>c.classList.remove('err'));
+  if(bad.length){
+    bad.forEach(k=>{ const c=$(`[data-req="${k}"]`)||$(`[data-q="${k}"]`); if(c) c.classList.add('err'); });
+    $('#msg').textContent='빨간 테두리 항목을 확인해 주세요.';
+    ($('.card.err')||document.body).scrollIntoView({behavior:'smooth',block:'center'}); return;
+  }
+  if(anyYes() && !d.history.length){ $('#msg').textContent='‘예’가 있으면 병명을 1개 이상 적어주세요.'; $('#histWrap').scrollIntoView({behavior:'smooth'}); return; }
+  if(!form.elements.truth.checked){ $('#msg').textContent='‘사실대로 작성했습니다’에 체크해 주세요.'; return; }
+  $('#msg').textContent='';
+  lastText=text(d);
+  if(WORKER_URL){
+    try{ await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}); }catch(e){}
+  }
+  $('#sum').textContent=lastText;
+  form.style.display='none'; $('#done').classList.add('on'); window.scrollTo({top:0,behavior:'smooth'});
+};
+$('#edit').onclick=()=>{ $('#done').classList.remove('on'); form.style.display=''; };
+$('#sendSms').onclick=()=>{
+  const sep=/iPhone|iPad|iPod/i.test(navigator.userAgent)?'&':'?';
+  location.href=`sms:${AGENT_PHONE}${sep}body=${encodeURIComponent(lastText)}`;
+};
+$('#copy').onclick=async()=>{
+  try{ await navigator.clipboard.writeText(lastText); $('#msg2').textContent='복사되었습니다. 카카오톡 대화창에 붙여넣어 보내주세요.'; }
+  catch(e){ const r=document.createRange(); r.selectNodeContents($('#sum')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); $('#msg2').textContent='내용이 선택되었습니다. 길게 눌러 복사해 주세요.'; }
+};
+
+buildChips(document); refresh();
+</script>
+</body>
+</html>
