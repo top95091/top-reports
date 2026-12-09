@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구마랑 만항재 눈여행</title>
+<meta name="claude:search" content="겨울 눈 덮인 고갯길로 반려견과 떠나는 여행 안내 페이지. 썰매 타는 강아지 애니메이션 아래에 가는 법, 반려견 동반 숙소 세 곳 비교, 출발 전 체크리스트가 이어진다. 하늘색과 흰 눈, 짙은 침엽수 초록의 포스터풍 여행 초대장.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 다정한 여행 초대장, 아내에게 보내는 편지 톤
+   IDEA: 눈 덮인 고갯길 엽서 — 첫 화면은 구마가 썰매 타는 겨울 풍경
+   PICTURE: 함백산 능선, 낙엽송, 내리는 눈, 빨간 썰매 위 구마
+   COLOUR: 하늘색 들판 + 눈 흰색 + 침엽수 초록, 포인트는 썰매 빨강
+   TYPE: Jua 제목 + Gowun Dodum 본문 / LAYOUT: 엽서 한 장 → 가는 법 → 숙소 3장 → 체크리스트 */
+:root{color-scheme:light dark;--bg:light-dark(#f4f9fd,#0c1726);--ink:light-dark(#14283a,#e8f1f8);--sub:light-dark(#4a6175,#a9bccb);--sky:light-dark(#9fd3f2,#1b3654);--pine:light-dark(#1f5a45,#5fbf97);--red:#e2433b;--card:light-dark(#ffffff,#132338);--line:light-dark(#d7e6f1,#24384f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1040px;margin:0 auto}
+a{color:var(--pine)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(var(--sky),var(--bg));padding-bottom:0}
+.hero h1{font-size:clamp(34px,6vw,54px)}
+.hero p{color:var(--sub);margin:10px 0 0;max-width:34em}
+.scene{margin-top:18px;border-radius:22px;overflow:hidden;aspect-ratio:16/9;max-height:560px;width:100%;background:#cfe8f7;box-shadow:0 14px 40px rgba(20,40,58,.18)}
+.scene svg{display:block;width:100%;height:100%}
+.sled{animation:slide 7s cubic-bezier(.5,0,.6,1) infinite}
+@keyframes slide{0%{transform:translate(-260px,-120px)}70%{transform:translate(900px,250px)}100%{transform:translate(900px,250px)}}
+.bob{animation:bob .45s ease-in-out infinite alternate;transform-origin:center}
+@keyframes bob{to{transform:translateY(-4px) rotate(-3deg)}}
+.ear{animation:ear .3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:20% 10%}
+@keyframes ear{to{transform:rotate(-22deg)}}
+.tail{animation:wag .2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0% 80%}
+@keyframes wag{from{transform:rotate(-20deg)}to{transform:rotate(25deg)}}
+.flake{animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(600px)}}
+.puff{animation:puff 7s ease-out infinite;opacity:0}
+@keyframes puff{0%,8%{opacity:0}20%{opacity:.9}70%{opacity:.6}100%{opacity:0}}
+.note{font-size:14px;color:var(--sub);margin:10px 2px 0}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <h1>아일린, 이번 겨울엔<br>구마랑 만항재 가요 ❄</h1>
+  <p>정선 함백산 만항재 — 해발 1,330m, 우리나라에서 차로 올라갈 수 있는 가장 높은 고갯길이에요. 눈이 오면 낙엽송 숲이 통째로 하얘지고, 임도에서 썰매도 탈 수 있대요.</p>
+  <div class="scene" role="img" aria-label="눈 덮인 산길을 빨간 썰매를 타고 내려가는 강아지 구마 애니메이션">
+   <svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
+    <defs>
+     <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc8ec"/><stop offset="1" stop-color="#e6f3fb"/></linearGradient>
+     <linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbeaf5"/></linearGradient>
+     <g id="tree"><rect x="-4" y="40" width="8" height="26" fill="#5b4636"/><path d="M0-30 L26 18 H-26Z M0-6 L32 46 H-32Z" fill="#2c6a50"/><path d="M0-30 L12-8 L-12-8Z M0-6 L14 16 L-14 16Z" fill="#fff" opacity=".9"/></g>
+     <g id="fl"><circle r="3" fill="#fff"/></g>
+    </defs>
+    <rect width="960" height="540" fill="url(#sk)"/>
+    <path d="M0 260 L120 170 L230 230 L360 120 L470 200 L600 110 L720 190 L840 140 L960 210 V540 H0Z" fill="#b9d6e8"/>
+    <path d="M360 120 L330 150 L352 146 L372 160 L392 142 Z M600 110 L572 140 L596 134 L616 150 L632 132Z" fill="#fff"/>
+    <path d="M0 330 Q240 250 480 300 T960 280 V540 H0Z" fill="#e9f4fb"/>
+    <g opacity=".85">
+     <use href="#tree" x="60" y="250"/><use href="#tree" x="130" y="262" transform="scale(1)"/><use href="#tree" x="820" y="232"/><use href="#tree" x="890" y="250"/><use href="#tree" x="760" y="258"/>
+    </g>
+    <path d="M-40 250 Q300 330 560 420 T1000 560 V540 H-40Z" fill="url(#sn)"/>
+    <path d="M-40 250 Q300 330 560 420 T1000 560" fill="none" stroke="#c9dceb" stroke-width="3"/>
+    <use href="#tree" x="40" y="360" transform="translate(0,0)"/><use href="#tree" x="190" y="430"/><use href="#tree" x="900" y="380"/>
+    <g class="sled">
+     <g transform="translate(150,215) rotate(18)">
+      <ellipse class="puff" cx="-40" cy="38" rx="34" ry="12" fill="#fff"/>
+      <g class="bob">
+       <path d="M-46 30 H48 Q62 30 60 16" fill="none" stroke="#9e2a24" stroke-width="5" stroke-linecap="round"/>
+       <rect x="-48" y="16" width="100" height="14" rx="7" fill="#e2433b"/>
+       <path class="tail" d="M-30 0 q-22 -14 -18 -32" fill="none" stroke="#d9a86c" stroke-width="10" stroke-linecap="round"/>
+       <ellipse cx="0" cy="2" rx="34" ry="20" fill="#f0d2a6"/>
+       <ellipse cx="4" cy="8" rx="20" ry="12" fill="#fbeedc"/>
+       <circle cx="30" cy="-20" r="22" fill="#f0d2a6"/>
+       <path class="ear" d="M18 -38 q-16 2 -14 26 q12 -6 18 -20Z" fill="#c98f52"/>
+       <ellipse cx="46" cy="-14" rx="11" ry="8" fill="#fbeedc"/>
+       <circle cx="54" cy="-17" r="4" fill="#2a1d16"/>
+       <circle cx="34" cy="-26" r="3.4" fill="#2a1d16"/><circle cx="35" cy="-27" r="1" fill="#fff"/>
+       <path d="M46 -8 q4 6 -2 9" fill="#e86b7a"/>
+       <path d="M12 -2 q-6 10 -2 18 M30 0 q6 10 8 16" stroke="#e7c290" stroke-width="7" stroke-linecap="round" fill="none"/>
+       <path d="M10 -6 q12 6 30 -2" fill="none" stroke="#e2433b" stroke-width="6" stroke-linecap="round"/>
+       <text x="-14" y="-40" font-family="Jua" font-size="20" fill="#14283a">구마</text>
+      </g>
+     </g>
+    </g>
+    <g id="snow"></g>
+   </svg>
+  </div>
+  <p class="note">그림 속 구마는 실제 구마 모습이 아니라 캐릭터로 그린 거예요.</p>
+ </div>
+</header>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.step b{display:block;font-family:Jua;font-size:22px;font-weight:400;color:var(--pine);margin-bottom:4px}
+.step p{margin:0}.step a{display:inline-block;margin-top:8px;font-size:15px}
+h2{font-size:clamp(28px,4vw,38px)}
+</style>
+<section class="band">
+ <div class="wrap">
+  <h2>이렇게 가면 돼요</h2>
+  <div class="how">
+   <div class="step"><b>차 세우기</b><p>함백산로 865 쪽 길가에 주차하면 진입이 편해요. 만항재쉼터(야생화 쉼터) 앞에도 주차할 수 있어요.</p><a href="https://map.naver.com/p/search/강원 정선군 고한읍 함백산로 865">네이버 지도로 보기</a></div>
+   <div class="step"><b>숲길 40분 걷기</b><p>만항재 쉼터 옆길로 40분쯤 들어가면 눈 덮인 임도가 나와요. 여기서 썰매를 탔대요. 썰매 하나 챙겨가요!</p><a href="https://map.naver.com/p/search/만항재쉼터">만항재쉼터 위치</a></div>
+   <div class="step"><b>따뜻한 거 먹기</b><p>내려와서 쉼터에서 감자전이랑 라면. 영업 시간이 들쭉날쭉하니 가기 전에 한 번 확인해요.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.stays{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin-top:18px}
+.stay{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column}
+.stay .n{display:inline-block;background:var(--pine);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;width:max-content}
+.stay h3{font-size:25px;margin:10px 0 4px}
+.stay .where{color:var(--sub);font-size:15px;margin:0 0 12px}
+.stay dl{margin:0;display:grid;grid-template-columns:5.2em 1fr;gap:6px 10px;font-size:15.5px}
+.stay dt{color:var(--sub)}.stay dd{margin:0}
+.stay .pick{margin-top:auto;padding-top:14px;font-family:Jua;color:var(--red);font-size:18px}
+.stay .map{font-size:15px;margin-top:6px}
+</style>
+<section class="band" style="background:light-dark(#eaf4fa,#0f1d30)">
+ <div class="wrap">
+  <h2>구마랑 같이 잘 수 있는 숙소</h2>
+  <div class="stays">
+   <article class="stay">
+    <span class="n">제일 가까워요</span>
+    <h3>하이하늘 펜션</h3>
+    <p class="where">정선 고한읍 · 만항재까지 차로 약 15분</p>
+    <dl>
+     <dt>구마</dt><dd>1마리, 1박 3만 원 (연박 시 1박당 1만 원씩 추가)</dd>
+     <dt>요금</dt><dd>1박 약 7~10만 원대 (기준 2인)</dd>
+     <dt>좋은 점</dt><dd>독채, 강아지 식기·배변패드 제공</dd>
+     <dt>주의</dt><dd>반려견 객실이 정해져 있고, 환불 불가 상품</dd>
+    </dl>
+    <p class="pick">가성비·거리 최고</p>
+    <a class="map" href="https://map.naver.com/p/search/정선 하이하늘 펜션">지도에서 찾기</a>
+   </article>
+   <article class="stay">
+    <span class="n">제일 편해요</span>
+    <h3>하이원 펫클럽</h3>
+    <p class="where">하이원리조트 힐콘도 D동 · 고한읍</p>
+    <dl>
+     <dt>구마</dt><dd>최대 2마리 (26kg 이상은 1마리)</dd>
+     <dt>요금</dt><dd>시즌별 변동 — 예약 사이트 확인</dd>
+     <dt>좋은 점</dt><dd>반려견 동반 식당·놀이터·샤워실·펫 편의점</dd>
+     <dt>주의</dt><dd>객실에 구마만 두고 외출하면 퇴실 조치</dd>
+    </dl>
+    <p class="pick">리조트에서 편하게</p>
+    <a class="map" href="https://map.naver.com/p/search/하이원리조트 힐콘도">지도에서 찾기</a>
+   </article>
+   <article class="stay">
+    <span class="n">뛰어놀기 좋아요</span>
+    <h3>태백 산에들에펜션</h3>
+    <p class="where">태백 통동 · 황지연못에서 차로 5분</p>
+    <dl>
+     <dt>구마</dt><dd>반려견 동반 가능, 애견운동장 있음</dd>
+     <dt>요금</dt><dd>예약 사이트에서 확인</dd>
+     <dt>좋은 점</dt><dd>숲속 독채, 개별 바비큐장</dd>
+     <dt>주의</dt><dd>만항재까지는 1·2번보다 멀어요</dd>
+    </dl>
+    <p class="pick">구마 운동장 있음</p>
+    <a class="map" href="https://map.naver.com/p/search/태백 산에들에펜션">지도에서 찾기</a>
+   </article>
+  </div>
+  <p class="note">요금·조건은 2026년 12월 예약 사이트(여기어때·야놀자 등) 기준이라 날짜에 따라 달라질 수 있어요.</p>
+ </div>
+</section>
+
+<style>
+.chk{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px;max-width:720px}
+.chk label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--pine);flex:none;margin-top:3px}
+.chk input:checked+span{text-decoration:line-through;color:var(--sub)}
+.end{text-align:center;padding-bottom:56px}
+.end h2{font-size:clamp(26px,4vw,34px)}.end p{color:var(--sub)}
+</style>
+<section class="band">
+ <div class="wrap">
+  <h2>출발 전에 같이 체크해요</h2>
+  <ul class="chk" id="chk"></ul>
+ </div>
+</section>
+<footer class="band end">
+ <h2>날짜만 정해줘요, 나머진 내가 할게 🐾</h2>
+ <p>— 탑 &amp; 구마</p>
+</footer>
+
+<script>
+{
+const items=["숙소에 전화해서 구마 몸무게·빈 반려견 객실 확인","출발 전날 만항재 가는 길(함백산로) 눈 통제 여부 확인","체인 또는 스노우타이어 점검","구마 방한복·신발, 수건, 간식, 배변봉투","썰매·장갑·핫팩 챙기기","구마 예방접종 확인서 사진 (리조트는 요청할 수 있어요)"];
+const ul=document.getElementById('chk');let saved={};
+try{saved=JSON.parse(localStorage.getItem('guma-chk')||'{}')}catch(e){}
+ul.innerHTML=items.map((t,i)=>`<li><label><input type="checkbox" id="c${i}" ${saved[i]?'checked':''}><span>${t}</span></label></li>`).join('');
+ul.addEventListener('change',e=>{saved[e.target.id.slice(1)]=e.target.checked;try{localStorage.setItem('guma-chk',JSON.stringify(saved))}catch(x){}});
+const g=document.getElementById('snow');let s='';
+for(let i=0;i<46;i++){const x=Math.round(Math.random()*960),d=(5+Math.random()*7).toFixed(1),dl=(-Math.random()*12).toFixed(1),r=(1.5+Math.random()*2.5).toFixed(1);
+s+=`<circle class="flake" cx="${x}" cy="0" r="${r}" fill="#fff" opacity=".9" style="animation-duration:${d}s;animation-delay:${dl}s"/>`}
+g.innerHTML=s;
+}
+</script>
+</body>
+</html>
