@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>개인투자조합 결성 프로세스 | The Oracle Partners</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --navy:#2A398D; --navy-d:#1E2A6B; --navy-l:#EEF0F8; --navy-m:#C9CEE6;
+    --gold:#AF9146; --ink:#1B1F2E; --sub:#5A6072; --line:#E3E6EF; --bg:#FFFFFF; --soft:#F7F8FB;
+    --warn:#B4453A; --warn-l:#FBEFEE;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);
+       line-height:1.75;letter-spacing:-0.01em;word-break:keep-all;overflow-wrap:break-word;font-size:16px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  /* header */
+  header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:10}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);letter-spacing:.02em}
+  .brand .mk{width:26px;height:26px;border:2.5px solid var(--navy);border-bottom:none;border-radius:13px 13px 0 0;position:relative}
+  .brand .mk:after{content:"";position:absolute;left:50%;top:6px;bottom:0;width:2.5px;background:var(--navy);transform:translateX(-50%)}
+  .brand small{display:block;font-weight:500;font-size:11px;color:var(--sub);letter-spacing:.08em}
+  nav.toc a{font-size:13px;color:var(--sub);text-decoration:none;margin-left:16px}
+  nav.toc a:hover{color:var(--navy)}
+  @media(max-width:760px){nav.toc{display:none}}
+  /* hero */
+  .hero{background:var(--navy);color:#fff;padding:72px 0 64px}
+  .hero .eyebrow{font-size:13px;letter-spacing:.16em;color:var(--navy-m);font-weight:600}
+  .hero h1{font-size:40px;line-height:1.3;margin:14px 0 10px;font-weight:800;letter-spacing:-0.03em}
+  .hero p.sub{font-size:18px;color:#DCE0F2;max-width:680px}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .chip{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-size:13px;color:#fff}
+  @media(max-width:600px){.hero h1{font-size:30px}.hero p.sub{font-size:16px}}
+  /* sections */
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  section.alt{background:var(--soft)}
+  .sec-no{font-size:13px;font-weight:700;color:var(--navy);letter-spacing:.14em}
+  h2{font-size:28px;line-height:1.4;margin:6px 0 8px;letter-spacing:-0.02em}
+  .lead{color:var(--sub);font-size:16.5px;margin-bottom:28px;max-width:760px}
+  h3{font-size:19px;margin:0 0 8px}
+  /* cards */
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card .k{font-size:13px;color:var(--sub)}
+  .card .v{font-size:26px;font-weight:800;color:var(--navy);line-height:1.3;margin:4px 0}
+  .card .d{font-size:14px;color:var(--sub)}
+  .analogy{background:var(--navy-l);border-left:4px solid var(--navy);border-radius:10px;padding:18px 20px;margin:20px 0;font-size:15.5px}
+  .analogy b{color:var(--navy)}
+  /* roles */
+  .role{border-top:4px solid var(--navy)}
+  .role.lp{border-top-color:var(--navy-m)}
+  .role ul{margin:10px 0 0 18px;font-size:15px;color:var(--sub)}
+  /* timeline */
+  .tl{position:relative;margin-top:8px}
+  .step{display:grid;grid-template-columns:64px 1fr;gap:18px;position:relative;padding-bottom:26px}
+  .step:before{content:"";position:absolute;left:31px;top:58px;bottom:0;width:2px;background:var(--navy-m)}
+  .step:last-child:before{display:none}
+  .num{width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid var(--navy);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:20px;line-height:1}
+  .num small{font-size:10px;font-weight:600;margin-top:3px;letter-spacing:.05em}
+  .step.gate .num{background:var(--navy);color:#fff}
+  .sbody{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .sbody .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+  .tag{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--navy-l);color:var(--navy)}
+  .tag.time{background:#fff;border:1px solid var(--navy-m);color:var(--sub)}
+  .tag.who{background:var(--navy);color:#fff}
+  .sbody p{font-size:15px;color:var(--sub);margin:6px 0}
+  .docs{font-size:14px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+  .docs b{color:var(--ink)}
+  /* table */
+  .tbl{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .tbl th{background:var(--navy);color:#fff;text-align:left;padding:12px 14px;font-weight:600;font-size:14px}
+  .tbl td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+  .tbl td:first-child{font-weight:600;white-space:nowrap}
+  .tbl tr:nth-child(even) td{background:var(--soft)}
+  .scroll{overflow-x:auto}
+  /* checklist */
+  .check li{list-style:none;padding:9px 0 9px 32px;position:relative;border-bottom:1px solid var(--line);font-size:15px}
+  .check li:before{content:"";position:absolute;left:0;top:12px;width:18px;height:18px;border:2px solid var(--navy);border-radius:4px}
+  .warn{background:var(--warn-l);border:1px solid #F0CFCB;border-radius:12px;padding:18px 20px;font-size:15px}
+  .warn h3{color:var(--warn);font-size:16px}
+  .warn ul{margin:6px 0 0 18px}
+  /* gantt */
+  .gantt{display:grid;grid-template-columns:150px repeat(8,1fr);gap:4px;font-size:12.5px;align-items:center}
+  .gantt .h{color:var(--sub);text-align:center;font-weight:600}
+  .gantt .lbl{font-weight:600;color:var(--ink);font-size:13px}
+  .bar{height:18px;border-radius:5px;background:var(--navy)}
+  .bar.l{background:var(--navy-m)}
+  .gap{height:18px}
+  @media(max-width:760px){.gantt{grid-template-columns:96px repeat(8,1fr);font-size:11px}.gantt .lbl{font-size:11px}}
+  /* split */
+  .split .card h3{display:flex;align-items:center;gap:8px}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--navy);display:inline-block}
+  .dot.c{background:var(--gold)}
+  .split ul{margin:8px 0 0 18px;font-size:15px;color:var(--sub)}
+  /* footer */
+  footer{background:var(--navy-d);color:#C9CEE6;padding:44px 0;font-size:14px}
+  footer .name{color:#fff;font-weight:700;font-size:18px}
+  footer a{color:#fff}
+  .src{font-size:13px;color:var(--sub)}
+  .src li{margin:4px 0 4px 18px}
+  .src a{color:var(--navy)}
+  .note{font-size:13px;color:var(--sub);margin-top:14px}
+  @media print{header.top{position:static}section{page-break-inside:avoid;padding:36px 0}.hero{padding:40px 0}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="mk"></span><div>The Oracle Partners<small>디오라클파트너스</small></div></div>
+    <nav class="toc">
+      <a href="#s1">개념</a><a href="#s2">등록요건</a><a href="#s3">결성 절차</a><a href="#s4">서류</a><a href="#s5">등록 후 의무</a><a href="#s6">세제혜택</a><a href="#s7">역할 분담</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">PROCESS GUIDE · 개인투자조합</div>
+    <h1>개인투자조합 결성,<br>이렇게 진행합니다</h1>
+    <p class="sub">기획부터 중소벤처기업부 등록까지 7단계로 정리했습니다. 각 단계에서 할 일, 필요한 서류, 걸리는 기간, 그리고 디오라클파트너스와 고객이 각각 맡을 일을 담았습니다.</p>
+    <div class="meta">
+      <span class="chip">소요기간 약 6~8주</span>
+      <span class="chip">근거: 벤처투자법 (2026.7.1 시행)</span>
+      <span class="chip">기준일 2026.12.10</span>
+    </div>
+  </div>
+</div>
+
+<!-- 1 -->
+<section id="s1">
+  <div class="wrap">
+    <div class="sec-no">01 · 개념</div>
+    <h2>개인투자조합이란?</h2>
+    <p class="lead">개인 여러 명이 돈을 모아 창업기업·벤처기업에 함께 투자하려고 만들고, 중소벤처기업부에 등록하는 투자 모임입니다.</p>
+    <div class="analogy"><b>쉽게 말하면</b> — 친구들이 돈을 모아 유망한 가게에 함께 투자하는 <b>"계모임의 공식 버전"</b>입니다. 총무(GP)가 운영과 투자 결정을 맡고, 회원(LP)은 돈만 내고 낸 만큼만 책임집니다. 나라에 정식으로 등록하면 투자금 소득공제 같은 세금 혜택을 받을 수 있습니다.</div>
+    <div class="grid g2">
+      <div class="card role">
+        <h3>업무집행조합원 (GP · 총무)</h3>
+        <p class="d">조합을 실제로 운영하고 투자를 결정·집행합니다. 조합 채무에 무한책임을 집니다.</p>
+        <ul><li>1인 이상 필수</li><li>출자금 총액의 3% 이상 출자</li><li>투자 심사·집행·보고 책임</li></ul>
+      </div>
+      <div class="card role lp">
+        <h3>유한책임조합원 (LP · 회원)</h3>
+        <p class="d">돈을 출자하고 운영에는 참여하지 않습니다. 출자한 금액까지만 책임집니다.</p>
+        <ul><li>개인은 제한 없이 참여 가능</li><li>법인은 별도 요건 충족 필요</li><li>소득공제 혜택의 주된 대상</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="s2" class="alt">
+  <div class="wrap">
+    <div class="sec-no">02 · 등록요건</div>
+    <h2>먼저 확인할 4가지 숫자 + GP 요건</h2>
+    <p class="lead">아래 기준을 하나라도 못 맞추면 등록이 반려됩니다. 설계 단계에서 먼저 확인합니다.</p>
+    <div class="grid g4">
+      <div class="card"><div class="k">출자금 총액</div><div class="v">1억 원 이상</div><div class="d">상한 없음</div></div>
+      <div class="card"><div class="k">출자 1좌 금액</div><div class="v">100만 원 이상</div><div class="d">주식의 "1주"와 같은 단위</div></div>
+      <div class="card"><div class="k">조합원 수</div><div class="v">49인 이하</div><div class="d">GP·LP 모두 포함</div></div>
+      <div class="card"><div class="k">존속기간</div><div class="v">5년 이상</div><div class="d">규약·결성계획서에 명시</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>GP 자격 요건</h3>
+        <ul class="check" style="margin-top:6px">
+          <li>출자지분이 출자금 총액의 <b>3% 이상</b> (2022.12 개정, 종전 5%)</li>
+          <li>정당한 사유 없이 3개월 넘게 연체된 채무가 <b>1천만 원 초과가 아닐 것</b></li>
+          <li>GP 자격 확인용 신용정보조회서 제출 (신청일 전 7일 이내 발급)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>GP가 될 수 없는 경우 (결격사유)</h3>
+        <ul style="margin:8px 0 0 18px;font-size:15px;color:var(--sub)">
+          <li>미성년자, 피성년·피한정후견인</li>
+          <li>파산 선고 후 복권되지 않은 자</li>
+          <li>금고 이상 실형 종료 후 5년 미경과 또는 집행유예 중</li>
+          <li>금융 관련 법령 위반 벌금형 후 5년 미경과</li>
+          <li>등록 취소된 조합의 GP였던 자 (취소 후 5년 미경과)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">※ 출자금은 규약이 정하는 바에 따라 한 번에 내거나 나누어 낼 수 있습니다. 조합원 모집은 공모가 아니라 사모(49인 이하 개별 권유) 방식으로 해야 합니다.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <div class="wrap">
+    <div class="sec-no">03 · 결성 절차</div>
+    <h2>7단계 결성 프로세스</h2>
+    <p class="lead">신청은 모두 <b>VICS(벤처투자종합정보시스템)</b>에서 온라인으로 합니다. 정부 심사가 2번(승인·등록) 있고, 각각 약 14영업일이 걸립니다. <b>진하게 표시된 단계</b>가 정부 심사 관문입니다.</p>
+
+    <div class="gantt" style="margin-bottom:34px">
+      <div></div><div class="h">1주</div><div class="h">2주</div><div class="h">3주</div><div class="h">4주</div><div class="h">5주</div><div class="h">6주</div><div class="h">7주</div><div class="h">8주</div>
+      <div class="lbl">① 조합 설계</div><div class="bar l"></div><div class="gap"></div><div class="gap"></div><div class="gap"></div><div class="gap"></div><div class="gap"></div><div class="gap"></div><div class="gap"></div>
+      <div class="lbl">② 결성계획 승인</div><div class="gap"></div><div class="bar" style="grid-column:span 3"></div><div class="gap"></div><div class="gap"></div><div class="gap"></div><div class="gap"></div>
+      <div class="lbl">③ 인감·고유번호·계좌</div><div class="gap"></div><div class="gap"></div><div class="gap"></div><div class="gap"></div><div class="bar l"></div><div class="gap"></div><div class="gap"></div><div class="gap"></div>
+      <div class="lbl">④ LP 모집·출자확약</div><div class="gap"></div><div class="bar l" style="grid-column:span 4;opacity:.55"></div><div class="gap"></div><div class="gap"></div><div class="gap"></div>
+      <div class="lbl">⑤ 납입·결성총회</div><div class="gap"></div><div class="gap"></div><div class="gap"></div><div class="gap"></div><div class="gap"></div><div class="bar l"></div><div class="gap"></div><div class="gap"></div>
+      <div class="lbl">⑥ 결성 등록 심사</div><div class="gap"></div><div class="gap"></div><div class="gap"></div><div class="gap"></div><div class="gap"></div><div class="gap"></div><div class="bar" style="grid-column:span 2"></div>
+    </div>
+
+    <div class="tl">
+      <div class="step">
+        <div class="num">1<small>STEP</small></div>
+        <div class="sbody">
+          <div class="row"><h3>조합 설계 · 규약 작성</h3><span class="tag time">약 1주</span><span class="tag who">디파 주도</span></div>
+          <p>GP를 확정하고 조합명·출자 총액·1좌 금액·존속기간·투자 분야·보수 구조를 정합니다. 표준규약을 바탕으로 규약(가안)과 결성계획서를 씁니다.</p>
+          <p>⚠️ GP가 바뀌면 결성계획을 처음부터 다시 신청해야 하므로, GP는 이 단계에서 꼭 확정합니다. 조합명은 한글로 시작해야 합니다.</p>
+          <div class="docs"><b>산출물</b> 규약(가안), 결성계획서, 조합 운영계획(안)</div>
+        </div>
+      </div>
+      <div class="step gate">
+        <div class="num">2<small>심사</small></div>
+        <div class="sbody">
+          <div class="row"><h3>결성계획 승인 신청 (VICS)</h3><span class="tag time">약 14영업일</span><span class="tag">정부 심사 ①</span></div>
+          <p>GP 정보로 VICS에 가입한 뒤 「개인투자조합신청」 메뉴에서 결성계획을 신청합니다. 중소벤처기업부가 검토해 승인 공문을 보냅니다.</p>
+          <div class="docs"><b>제출</b> 규약(가안), 결성계획서(규약과 내용 일치), GP 개인정보 수집·이용·제공 동의서</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3<small>STEP</small></div>
+        <div class="sbody">
+          <div class="row"><h3>조합 인감 · 고유번호증 · 조합 계좌</h3><span class="tag time">약 1주</span><span class="tag who">디파 + GP</span></div>
+          <p>승인 공문을 받은 뒤 조합 인감을 만들고, 관할 세무서에서 고유번호증(단체용 "주민번호")을 받아 조합 명의 계좌를 엽니다. 은행마다 요구 서류가 달라 미리 문의합니다.</p>
+          <div class="docs"><b>필요</b> 승인 공문, 고유번호증, 규약, 조합 인감, 조합원 명부, GP 인감·인감증명서</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">4<small>STEP</small></div>
+        <div class="sbody">
+          <div class="row"><h3>조합원(LP) 모집 · 출자확약</h3><span class="tag time">②~③과 병행</span><span class="tag who">고객(GP) 주도</span></div>
+          <p>사모 방식으로 출자자를 모으고 "얼마를 내겠다"는 출자확약을 받습니다. LP 명단은 승인 신청 때 미확정이어도 됩니다. 이때 LP 개인정보 동의서와 소득공제 연도 의사도 함께 받아 두면 나중에 다시 연락할 일이 줄어듭니다.</p>
+          <div class="docs"><b>받을 것</b> 출자확약서, 신분증 사본, LP 개인정보 동의서, 연락처·주소</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">5<small>STEP</small></div>
+        <div class="sbody">
+          <div class="row"><h3>출자금 납입 · 결성총회</h3><span class="tag time">약 1주</span><span class="tag who">디파 진행</span></div>
+          <p>규약을 확정하고 조합 계좌로 출자금을 받습니다. 결성총회는 비대면도 가능합니다. 서면의결서를 보내 총회일 전까지 <b>전원</b>에게 회신받은 뒤 의사록을 작성합니다.</p>
+          <div class="docs"><b>산출물</b> 확정 규약, 서면의결서, 결성총회 의사록, 출자증표, 납입 거래내역</div>
+        </div>
+      </div>
+      <div class="step gate">
+        <div class="num">6<small>심사</small></div>
+        <div class="sbody">
+          <div class="row"><h3>결성 등록 신청 (VICS)</h3><span class="tag time">총회 후 14일 이내 신청 · 심사 약 14영업일</span><span class="tag">정부 심사 ②</span></div>
+          <p>결성총회 후 <b>14일 안에</b> 등록을 신청합니다. 계획 단계와 달라진 내용이 있으면 비교대조표를 붙입니다.</p>
+          <div class="docs"><b>제출</b> 등록신청서, 규약, 결성총회 의사록, 서면의결서, 의결권 대리행사 위임장, 조합원 동의서, 고유번호증, 출자증표, 인감등록부, 조합원 명부, LP 전원 개인정보 동의서, 변경 비교대조표, GP 신용정보조회서*, 조합 계좌 거래내역서, 잔액증명서*<br><span class="note">* 신청일 전 7일 이내 발급본</span></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">7<small>완료</small></div>
+        <div class="sbody">
+          <div class="row"><h3>등록 완료 → 투자 개시</h3><span class="tag who">GP</span></div>
+          <p>등록일부터 투자 의무 기간이 시작됩니다. 투자 대상 심사 → 조합원 의결 → 투자계약·납입 순서로 진행하고, 조합원별 소득공제용 서류를 준비합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="s4" class="alt">
+  <div class="wrap">
+    <div class="sec-no">04 · 서류</div>
+    <h2>누가 어떤 서류를 준비하나요?</h2>
+    <p class="lead">고객께서 직접 준비하실 서류는 대부분 본인 확인용입니다. 나머지 작성 서류는 디오라클파트너스가 만듭니다.</p>
+    <div class="scroll">
+    <table class="tbl">
+      <tr><th>구분</th><th>서류</th><th>준비</th><th>쓰이는 단계</th></tr>
+      <tr><td>GP</td><td>개인정보 수집·이용·제공 동의서</td><td>GP 서명</td><td>② 승인 신청</td></tr>
+      <tr><td>GP</td><td>인감도장 · 인감증명서</td><td>GP 발급</td><td>③ 계좌 개설</td></tr>
+      <tr><td>GP</td><td>신용정보조회서 (7일 이내)</td><td>GP 발급</td><td>⑥ 등록 신청</td></tr>
+      <tr><td>LP</td><td>출자확약서 · 신분증 사본</td><td>LP 서명</td><td>④ 모집</td></tr>
+      <tr><td>LP</td><td>개인정보 동의서 (전원)</td><td>LP 서명</td><td>⑥ 등록 신청</td></tr>
+      <tr><td>LP</td><td>서면의결서 · 위임장 · 조합원 동의서</td><td>LP 서명 (디파 작성)</td><td>⑤ 결성총회</td></tr>
+      <tr><td>조합</td><td>규약 · 결성계획서 · 의사록 · 명부 · 출자증표</td><td>디파 작성</td><td>② ⑤ ⑥</td></tr>
+      <tr><td>조합</td><td>고유번호증 · 조합 인감 · 계좌</td><td>디파 + GP 방문</td><td>③</td></tr>
+      <tr><td>조합</td><td>계좌 거래내역서 · 잔액증명서 (7일 이내)</td><td>GP 발급</td><td>⑥ 등록 신청</td></tr>
+    </table>
+    </div>
+    <div class="warn" style="margin-top:22px">
+      <h3>자주 반려되는 이유 4가지</h3>
+      <ul>
+        <li><b>규약 ≠ 결성계획서</b>: 조합명·출자 총액·조합원 수·GP 정보가 서로 다른 경우</li>
+        <li><b>GP 요건 미달</b>: GP 출자 3% 미만, 공동 GP 정보 누락</li>
+        <li><b>서류 누락·기한 초과</b>: 동의서·의사록·신용정보조회서 누락, 7일 기준일 초과</li>
+        <li><b>납입 증빙 불일치</b>: 계좌 거래내역·잔액이 출자 총액과 맞지 않는 경우</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <div class="wrap">
+    <div class="sec-no">05 · 등록 후 의무</div>
+    <h2>등록 후 GP가 꼭 지켜야 할 것</h2>
+    <p class="lead">2026년 7월 1일부터 개정법이 시행되어, 투자 의무 기간이 <b>등록 후 5년</b>으로 늘었습니다.</p>
+    <div class="grid g3">
+      <div class="card"><div class="k">투자 의무</div><div class="v">5년 내 50%</div><div class="d">등록 후 5년이 지난 날까지 출자금의 50% 이상을 창업기업·벤처기업에 투자</div></div>
+      <div class="card"><div class="k">상장법인 투자</div><div class="v">20% 이내</div><div class="d">고시된 증권시장 상장법인 투자는 출자금의 20%를 넘을 수 없음</div></div>
+      <div class="card"><div class="k">투자 방식</div><div class="v">신주 인수</div><div class="d">새로 발행하는 주식·지분 인수가 원칙 (기존 주식 매입은 소득공제 제외)</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>하면 안 되는 일 (행위제한)</h3>
+        <ul style="margin:8px 0 0 18px;font-size:15px;color:var(--sub)">
+          <li>GP 본인·특수관계인과의 재산 거래 및 주식 매입</li>
+          <li>법령이 금지한 업종(사행산업 등)에 투자</li>
+          <li>조합 재산으로 차입·담보 제공</li>
+        </ul>
+        <p class="note">어기면 시정명령, 업무정지, GP 자격 취소까지 갈 수 있습니다.</p>
+      </div>
+      <div class="card">
+        <h3>정기 관리 업무</h3>
+        <ul style="margin:8px 0 0 18px;font-size:15px;color:var(--sub)">
+          <li>VICS에 투자·운용 현황 보고</li>
+          <li>연간 결산과 조합원 보고</li>
+          <li>조합원별 소득공제용 투자확인서 신청</li>
+          <li>존속기간 만료 시 해산·청산·말소</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="s6" class="alt">
+  <div class="wrap">
+    <div class="sec-no">06 · 세제혜택</div>
+    <h2>조합원이 받는 세금 혜택</h2>
+    <p class="lead">조합이 벤처기업 등에 투자하면, 조합원은 그 투자분에 대해 종합소득금액에서 공제를 받습니다(조세특례제한법 제16조).</p>
+    <div class="scroll">
+    <table class="tbl">
+      <tr><th>투자금 구간</th><th>소득공제율</th><th>예시 (5,000만 원 투자 시)</th></tr>
+      <tr><td>3,000만 원 이하</td><td>100%</td><td>3,000만 원 공제</td></tr>
+      <tr><td>3,000만~5,000만 원</td><td>70%</td><td>2,000만 원 × 70% = 1,400만 원</td></tr>
+      <tr><td>5,000만 원 초과</td><td>30%</td><td>—</td></tr>
+      <tr><td>합계</td><td colspan="2"><b>4,400만 원 공제</b> (단, 그해 종합소득금액의 50% 한도)</td></tr>
+    </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>공제 시기</h3><p class="d">투자한 해부터 3년 안에서 한 해를 골라 공제받을 수 있습니다. 투자한 해가 아니면 투자확인서 신청 때 시기변경 신청서를 함께 냅니다.</p></div>
+      <div class="card"><h3>꼭 지킬 것</h3><p class="d">출자일부터 3년 안에 지분을 양도하거나 회수하면 공제받은 세금을 다시 냅니다. 투자확인서는 그 해 소득공제 신청 전까지 받아야 합니다.</p></div>
+    </div>
+    <p class="note">※ 구체적인 공제 금액은 개인별 소득 구성에 따라 달라지므로, 실행 전 세무사 확인을 권합니다.</p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <div class="wrap">
+    <div class="sec-no">07 · 역할 분담</div>
+    <h2>디오라클파트너스와 고객의 역할</h2>
+    <p class="lead">고객께서는 의사결정과 본인 서명·발급만 하시면 됩니다. 서류 작성, 시스템 신청, 일정 관리는 디오라클파트너스가 맡습니다.</p>
+    <div class="grid g2 split">
+      <div class="card">
+        <h3><span class="dot"></span>디오라클파트너스가 하는 일</h3>
+        <ul>
+          <li>조합 구조 설계와 요건 검토</li>
+          <li>규약·결성계획서·의사록·명부 등 모든 작성 서류</li>
+          <li>VICS 결성계획 승인 · 결성 등록 신청과 보완 대응</li>
+          <li>고유번호증 발급·계좌 개설 동행 안내</li>
+          <li>결성총회(서면) 진행과 회신 취합</li>
+          <li>일정표 관리 · 진행 상황 공유</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot c"></span>고객께서 하실 일</h3>
+        <ul>
+          <li>GP·조합 규모·투자 분야 결정</li>
+          <li>조합원(LP) 모집과 출자확약</li>
+          <li>본인 서명 (동의서·서면의결서 등)</li>
+          <li>인감증명서·신용정보조회서·잔액증명서 발급</li>
+          <li>출자금 납입</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- sources -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-no">근거 · 출처</div>
+    <h2 style="font-size:22px">이 자료의 근거</h2>
+    <ul class="src">
+      <li>벤처투자 촉진에 관한 법률 제12조(개인투자조합의 결성과 등록)·제13조(투자의무) — 법률 제21287호, 2026.7.1 시행 · <a href="https://www.law.go.kr/법령/벤처투자촉진에관한법률">국가법령정보센터</a></li>
+      <li>같은 법 시행령 제6조(등록요건·GP 출자 3%)·제7조(투자의무 50%, 상장법인 20%)</li>
+      <li>조세특례제한법 제16조(벤처투자조합 출자 등에 대한 소득공제)</li>
+      <li>VICS 벤처투자종합정보시스템 · <a href="https://www.vics.or.kr">www.vics.or.kr</a></li>
+      <li>결성 실무 절차·서류·처리기간: ZUZU 개인투자조합 결성 가이드 (실무 참고)</li>
+    </ul>
+    <p class="note">본 자료는 이해를 돕기 위한 안내자료이며 법률·세무 자문이 아닙니다. 처리기간은 보완 기간을 빼고 계산한 예상치이며, 실제 진행 전 최신 법령과 중소벤처기업부 안내를 다시 확인합니다.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="name">The Oracle Partners · 디오라클파트너스</div>
+    <p style="margin-top:8px">PM 고영권 · 010-4860-3087 · <a href="mailto:theoracle95091@gmail.com">theoracle95091@gmail.com</a></p>
+    <p style="margin-top:4px;font-size:12px;opacity:.8">v1 (261210) · 개인투자조합 결성 프로세스</p>
+  </div>
+</footer>
+
+</body>
+</html>
