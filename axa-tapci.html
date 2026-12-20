@@ -128,8 +128,8 @@ h2{font-size:clamp(26px,3.4vw,34px);line-height:1.28;letter-spacing:-.02em;margi
 .why p{margin:0;font-size:15.5px;color:var(--mut)}
 </style>
 <section class="band" style="background:var(--panel)"><div class="in">
- <h2>배당이 붙으면, 환급금 곡선이 달라집니다</h2>
- <p class="lead">낸 보험료 총액을 1로 놓고, 해지하면 몇 배를 돌려받는지 나이별로 그린 예시입니다.</p>
+ <h2>배당이 붙으면, 보험금과 환급금 곡선이 달라집니다</h2>
+ <p class="lead">배당은 해지할 때뿐 아니라 큰 병으로 보험금을 받을 때도 함께 지급됩니다. 아래는 낸 보험료 총액을 1로 놓고, 해지하면 몇 배를 돌려받는지 나이별로 그린 예시입니다.</p>
  <div class="chart" style="background:var(--bg)"><svg id="ch" viewBox="0 0 720 380" role="img" aria-label="나이별 해지환급금 배수 비교 그래프"></svg></div>
  <div class="legend"><span><i style="background:var(--lime)"></i>AXA 탭시 (배당 포함)</span><span><i style="background:var(--blue)"></i>국내 환급형 (개념)</span><span><i style="background:var(--mut)"></i>낸 돈 1배</span><span><i style="background:var(--red)"></i>국내 순수보장형</span></div>
  <div class="why">
@@ -150,11 +150,14 @@ h2{font-size:clamp(26px,3.4vw,34px);line-height:1.28;letter-spacing:-.02em;margi
 .amt tr.top td{font-size:18px}
 .basis{display:flex;flex-wrap:wrap;gap:10px 28px;background:var(--panel);border-radius:14px;padding:16px 20px;margin-bottom:18px;font-size:15.5px}
 .basis b{color:var(--lk)}
+.divnote{border-left:4px solid var(--lime);background:var(--panel);border-radius:0 12px 12px 0;padding:14px 18px;margin:0 0 20px;font-size:15px;line-height:1.7}
+.divnote b{display:block;color:var(--lk);font-size:16px;margin-bottom:2px}
 </style>
 <section class="band"><div class="in">
  <h2>가입금액 10만 달러 예시</h2>
  <p class="lead">모든 보험금은 <b>가입금액(기본보험금)</b>을 기준으로 정해진 비율만큼 지급됩니다. 가입금액이 커지면 보장도 같은 비율로 커집니다.</p>
  <div class="basis"><span>가입금액 <b>USD 100,000</b></span><span>환율 <b id="fx"></b> 적용</span></div>
+ <div class="divnote"><b>첫 보험금에는 쌓인 배당이 더해집니다</b><span>중대질병으로 기본보험금 100%를 받을 때는 그때까지 쌓인 배당(터미널 배당)이 함께 지급됩니다. 아래 표는 가입금액 기준 금액이며, 가입 기간이 길수록 실제로 받는 첫 보험금은 배당만큼 더 커집니다. 배당 금액은 보장되지 않으며 본인 설계서에서 연도별로 확인할 수 있습니다.</span></div>
  <div class="scroll"><table class="amt">
   <thead><tr><th>이럴 때</th><th>가입금액 대비</th><th>달러</th><th>원화 환산</th></tr></thead>
   <tbody id="amt"></tbody>
