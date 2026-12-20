@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>해외보험 설계서 요청</title>
+<meta name="claude:search" content="해외 중대질병보험 설계서(보험료 산출)를 요청하는 안내 페이지입니다. 이름·연락처·생년월일·성별 네 가지를 입력하는 요청서로 연결되며, 개인정보 수집·이용 안내가 함께 있습니다. 상담 신청서, 견적 요청 폼 형태입니다.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mut:#5a5e55;--line:#e3e6de;--panel:#f4f7ef;--lime:#8DC63F;--lk:#4f8418}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:760px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:#fff;color:#111;border-top:6px solid #111;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.hero p.k{font-size:14px;color:#5a5e55;margin:0 0 14px}.hero p.k b{color:#4f8418}
+.hero h1{color:#111;font-size:clamp(32px,5vw,46px);line-height:1.15;margin:0 0 14px;font-weight:900}
+.hero .sub{color:#333;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;background:var(--lime);color:#111;font-weight:900;font-size:17px;text-decoration:none}
+.btn:focus-visible{outline:3px solid #111;outline-offset:3px}
+.btn[aria-disabled=true]{background:#e3e6de;color:#5a5e55;pointer-events:none}
+.time{font-size:14px;color:#5a5e55;margin:12px 0 0}
+.kk{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:#111;white-space:nowrap}.kk svg{width:1.25em;height:1.25em}
+.step3 .kk{color:inherit}
+</style>
+<section class="band hero"><div class="in">
+ <p class="k"><b>해외보험</b> · 설계서 요청</p>
+ <h1>내 나이로 보험료를<br>정확히 받아 보세요</h1>
+ <p class="sub">네 가지만 적어 주시면, 가입금액 기준 보험료와 연도별 보장·환급 예시가 담긴 설계서를 <span class="kk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FEE500" stroke="#3c1e1e" stroke-width=".8" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7L5.7 21.5l4.3-2.8c.6.1 1.3.2 2 .2 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카카오톡</span>으로 보내 드립니다.</p>
+ <a class="btn" id="go" href="#" aria-disabled="true">요청서 작성하기</a>
+ <p class="time">작성 시간 약 1분 · 비용 없음</p>
+</div></section>
+
+<style>
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:0 0 30px;padding:0;list-style:none}
+.fields li{background:var(--panel);border-radius:14px;padding:16px 18px}
+.fields b{display:block;font-size:17px}
+.fields span{font-size:14px;color:var(--mut)}
+h2{font-size:22px;margin:0 0 14px}
+.steps{margin:0 0 30px;padding:0;list-style:none;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;align-items:start}
+.steps i{font-style:normal;width:2.2em;height:2.2em;border-radius:50%;background:var(--lime);color:#111;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
+.notice{border:1px solid var(--line);border-radius:14px;padding:20px 22px;font-size:14.5px}
+.notice table{width:100%;border-collapse:collapse}
+.notice th,.notice td{text-align:left;vertical-align:top;padding:8px 0;border-bottom:1px solid var(--line)}
+.notice th{width:7.5em;color:var(--mut);font-weight:500;padding-right:12px}
+.notice p{margin:12px 0 0;color:var(--mut);font-size:13.5px}
+</style>
+<section class="band"><div class="in">
+ <h2>적어 주실 내용</h2>
+ <ul class="fields">
+  <li><b>이름</b><span>설계받을 분 (자녀면 자녀 이름)</span></li>
+  <li><b>생년월일</b><span>보험료를 정하는 기준</span></li>
+  <li><b>성별</b><span>보험료를 정하는 기준</span></li>
+  <li><b>연락처</b><span>설계서를 받을 카카오톡 휴대폰 번호</span></li>
+ </ul>
+ <h2>진행 순서</h2>
+ <ol class="steps">
+  <li><i>1</i><span>요청서 작성 (약 1분)</span></li>
+  <li><i>2</i><span>입력하신 나이·성별로 설계서 산출</span></li>
+  <li class="step3"><i>3</i><span><span class="kk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FEE500" stroke="#3c1e1e" stroke-width=".8" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7L5.7 21.5l4.3-2.8c.6.1 1.3.2 2 .2 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카카오톡</span>으로 설계서를 보내 드리고 설명해 드립니다</span></li>
+ </ol>
+ <div class="notice">
+  <h2 style="font-size:18px">개인정보 수집·이용 안내</h2>
+  <table>
+   <tr><th>수집 항목</th><td>이름, 생년월일, 성별, 연락처</td></tr>
+   <tr><th>이용 목적</th><td>보험 설계서(보험료 산출) 작성 및 카카오톡 전달, 관련 상담 연락</td></tr>
+   <tr><th>보유 기간</th><td>설계서 전달 후 1년, 또는 삭제를 요청하실 때까지</td></tr>
+   <tr><th>동의 거부</th><td>동의하지 않으실 수 있으며, 이 경우 설계서를 받으실 수 없습니다.</td></tr>
+  </table>
+  <p>요청서의 「개인정보 동의」에 체크하신 경우에만 설계를 진행합니다.</p>
+ </div>
+</div></section>
+
+<script>{
+const FORM_URL='';
+const a=document.getElementById('go');
+if(FORM_URL.startsWith('https://')){a.href=FORM_URL;a.removeAttribute('aria-disabled');}else{a.textContent='요청서 준비 중';}
+}</script>
+</body></html>
