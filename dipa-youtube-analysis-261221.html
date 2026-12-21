@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수익화 관련 유튜브 영상 분석 초안</title>
+<meta name="claude:search" content="블로그 수익화를 다룬 유튜브 영상의 수익 모델을 도식으로 풀고, 법적 리스크와 개선 모델을 정리한 한국어 공유용 초안. 함께 사업을 기획하는 사람들이 읽고 질문별로 의견을 써서 복사할 수 있다. 흰 지면과 네이비·로얄블루의 디오라클파트너스 디자인.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Oracle Partners">
+<meta property="og:title" content="수익화 관련 유튜브 영상 분석 초안">
+<meta property="og:description" content="수익 구조 한 장 정리, 법적 리스크 7가지, 함께 발전시킬 질문 5개 | 디오라클파트너스">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* 디파 확정 팔레트: 라이트 고정, 블루 액센트만 사용 */
+:root{color-scheme:light;--blue:#2A398D;--navy:#141B36;--mid:#232D53;--soft:#3C4A75;--tint:#EEF0F8;--line:#CFD4E6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#fff;color:var(--navy);font:17px/1.7 Pretendard,'Noto Sans KR',sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+.w{max-width:1120px;margin:auto;padding-inline:20px}
+section{padding-block:72px}
+h1,h2,h3,p{margin:0}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.3;font-weight:700;padding-left:18px;position:relative}
+h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:6px;background:var(--blue)}
+h2+p{margin-top:14px;color:var(--soft);max-width:46em}
+h3{font-size:19px;line-height:1.45;font-weight:700}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid #7f8dd8;outline-offset:3px}
+@media(max-width:600px){section{padding-block:52px}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+header{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;right:-90px;top:-60px;width:420px;height:200px;background:var(--mid);transform:skewY(-31deg)}
+header .w{position:relative;padding-block:28px 64px}
+.logo{display:flex;align-items:center;gap:14px;font-weight:600;font-size:18px}
+.logo svg{height:36px;width:auto;flex:none}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.25;font-weight:700;margin-top:52px;max-width:15em}
+.lead{font-size:clamp(17px,2vw,20px);margin-top:18px;max-width:40em;color:#DDE1F1}
+.meta{margin-top:16px;font-size:15px;color:#B9C0DD}.meta a{color:#fff}
+.flow{margin-top:44px;display:grid;gap:10px;text-align:center}
+.flow .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.n{background:var(--mid);padding:15px 10px;line-height:1.45;font-weight:600}
+.n small{display:block;font-weight:400;font-size:14px;color:#C6CCE4}
+.one{justify-self:center;width:min(100%,340px)}
+.wide{background:#fff;color:var(--navy)}
+.ours{background:var(--blue);outline:2px solid #fff;outline-offset:-2px}
+.ours small{color:#fff}
+.dn{width:0;height:0;border:9px solid transparent;border-top-color:#8C97C6;border-bottom:0;margin:auto}
+@media(max-width:640px){.flow .row{grid-template-columns:repeat(2,minmax(0,1fr))}h1{margin-top:36px}}
+</style>
+<header><div class="w">
+<div class="logo"><svg viewBox="0 0 143 277" fill="#fff" role="img" aria-label="The Oracle Partners"><path d="M143 24 L102 0 L0 60 L0 110 Z"/><path d="M121 54 L80 78 L81 206 L123 180 Z"/><path d="M61 88 L21 112 L22 253 L64 277 Z"/></svg><span>The Oracle Partners</span></div>
+<h1>수익화 관련 유튜브 영상 분석 초안</h1>
+<p class="lead">글 하나로 사람을 모아 네 가지 방법으로 돈을 버는 모델입니다. 우리가 가져올 것은 광고비가 아니라, 모인 사람을 내 사업의 고객으로 잇는 구조입니다.</p>
+<p class="meta">초안 v0.1 · 2026년 12월 21일 · 분석 대상: <a href="https://www.youtube.com/watch?v=V-UbDQbP0mo">배움에 끝은없다 「알파남 김지수」 편</a> (85분)</p>
+<div class="flow" role="group" aria-label="영상 속 수익 모델 흐름도">
+<div class="n one">사람들이 찾는 키워드<small>그날의 이슈 · 비용 · 신청 방법</small></div><i class="dn"></i>
+<div class="n one">AI로 글 1개 작성<small>글 하나를 계속 재활용</small></div><i class="dn"></i>
+<div class="row"><div class="n">네이버 블로그</div><div class="n">구글 블로그</div><div class="n">스레드 · 인스타</div><div class="n">유튜브 · 틱톡</div></div><i class="dn"></i>
+<div class="n wide">방문자(조회수)가 모인다</div><i class="dn"></i>
+<div class="row"><div class="n">광고비<small>구글·네이버가 지급</small></div><div class="n">제휴 수수료<small>쿠팡·여행사 등</small></div><div class="n">지식 판매<small>강의·책·컨설팅</small></div><div class="n ours">내 사업 고객<small>우리가 주목할 길</small></div></div>
+</div></div></header>
+
+<main>
+<style>
+table{width:100%;border-collapse:collapse;margin-top:32px;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:16px 16px 16px 0;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--navy);font-size:15px;color:var(--soft);font-weight:600}
+tbody th{font-weight:700;width:17%}
+tr.pick>*{background:var(--tint)}tr.pick th{padding-left:14px;color:var(--blue)}
+@media(max-width:700px){thead{display:none}tr{display:block;padding:16px 0;border-bottom:1px solid var(--line)}tr.pick{background:var(--tint);padding-inline:14px}tbody th{display:block;width:auto;font-size:18px;border:0;padding:0 0 6px!important}td{display:block;border:0;padding:4px 0}td::before{content:attr(data-l);display:block;font-size:14px;font-weight:600;color:var(--soft)}}
+</style>
+<section><div class="w">
+<h2>같은 방문자라도 돈이 되는 방식은 다릅니다</h2>
+<p>가게로 비유하면 글은 전단지, 블로그와 유튜브는 전단지를 뿌리는 거리, 조회수는 가게 앞을 지나는 사람입니다.</p>
+<table><thead><tr><th>수익 방식</th><th>누가 돈을 주나</th><th>무엇이 필요한가</th><th>약한 고리</th></tr></thead><tbody>
+<tr><th>광고비</th><td data-l="누가 돈을 주나">구글, 네이버</td><td data-l="무엇이 필요한가">많은 조회수</td><td data-l="약한 고리">플랫폼 정책이 바뀌면 수입도 흔들림</td></tr>
+<tr><th>제휴 수수료</th><td data-l="누가 돈을 주나">쿠팡 등 판매사</td><td data-l="무엇이 필요한가">구매로 이어지는 글</td><td data-l="약한 고리">대가 표시 의무, 추천의 신뢰 문제</td></tr>
+<tr><th>지식 판매</th><td data-l="누가 돈을 주나">수강생, 의뢰 기업</td><td data-l="무엇이 필요한가">검증된 실적</td><td data-l="약한 고리">수익을 과장하면 광고 규제와 환불 분쟁</td></tr>
+<tr class="pick"><th>내 사업 고객</th><td data-l="누가 돈을 주나">내 상품·서비스의 고객</td><td data-l="무엇이 필요한가">조회수가 적어도 맞는 사람</td><td data-l="약한 고리">업종별 광고 규제 확인이 먼저</td></tr>
+</tbody></table></div></section>
+
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:36px}
+.two ul{list-style:none;padding:0;margin:14px 0 0}
+.two li{padding:14px 0;border-top:1px solid var(--line)}
+.t{white-space:nowrap;font-size:15px}
+.band{background:var(--tint)}.band li{border-color:#C3CAE2}
+@media(max-width:760px){.two{grid-template-columns:1fr;gap:36px}}
+</style>
+<section class="band"><div class="w">
+<h2>배울 점은 구조이고, 숫자는 가려 들어야 합니다</h2>
+<p>시간을 누르면 영상의 해당 장면으로 이동합니다.</p>
+<div class="two"><div><h3>가져올 만한 생각</h3><ul>
+<li>글 하나를 채널마다 다시 써서 여러 번 활용한다. <a class="t" href="https://www.youtube.com/watch?v=V-UbDQbP0mo&t=4248s">1:10:48</a></li>
+<li>서식이나 계산기처럼 계속 쓰이는 페이지는 방문자를 꾸준히 데려온다. <a class="t" href="https://www.youtube.com/watch?v=V-UbDQbP0mo&t=2708s">45:08</a></li>
+<li>조회수를 자기 사업에 연결하면 더 커진다. <a class="t" href="https://www.youtube.com/watch?v=V-UbDQbP0mo&t=2770s">46:10</a></li>
+<li>손으로 먼저 성과를 낸 뒤에 자동화한다. <a class="t" href="https://www.youtube.com/watch?v=V-UbDQbP0mo&t=2457s">40:57</a></li>
+</ul></div><div><h3>주의해서 볼 부분</h3><ul>
+<li>수익 금액은 출연자 본인의 주장이며, 이 문서에서 따로 검증하지 못했습니다.</li>
+<li>영상은 무료자료와 단톡방, 라이브 신청으로 이어지는 홍보 성격을 함께 갖고 있습니다.</li>
+<li>출연자도 100명에게 알려주면 세 명쯤만 실행한다고 말합니다. <a class="t" href="https://www.youtube.com/watch?v=V-UbDQbP0mo&t=4505s">1:15:05</a></li>
+<li>가치를 더하지 않고 AI로 페이지를 대량 생산하면 <a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content">구글 스팸 정책</a> 위반이 될 수 있습니다.</li>
+</ul></div></div></div></section>
+
+<section><div class="w">
+<h2>따라 하기 전에 확인할 법적 리스크 7가지</h2>
+<p>영상에 나온 방법을 실제 사업에 옮길 때 걸릴 수 있는 지점과, 대신 쓸 수 있는 방법입니다.</p>
+<table><thead><tr><th>상황</th><th>왜 문제인가</th><th>이렇게 바꿉니다</th><th>근거</th></tr></thead><tbody>
+<tr><th>금융·보험 상담으로 연결</th><td data-l="왜 문제인가">정보 글이어도 상담 연락처를 넣으면 업무광고로 봅니다. 보험대리점과 소속 설계사는 사전심의가 필수이고, 최근 첫 제재 사례가 나왔습니다.</td><td data-l="이렇게 바꿉니다">연락처나 QR이 들어간 콘텐츠는 준법감시인 심의를 받은 뒤 발행</td><td data-l="근거">금융소비자보호법<br><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=290392">금융위 안내</a></td></tr>
+<tr><th>실업급여 중 광고비 수령 미루기</th><td data-l="왜 문제인가">영상에 팁으로 나오지만, 소득 발생을 숨기면 부정수급이 될 수 있습니다. 반환에 더해 2배 이하의 추가징수가 가능합니다.</td><td data-l="이렇게 바꿉니다">따라 하지 않기. 수익이 생기면 고용센터에 신고하고 확인</td><td data-l="근거">고용보험법 제47·61·62조<br><a href="https://korea.legal/wiki/%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98-%EB%B6%80%EC%A0%95%EC%88%98%EA%B8%89%EC%9D%98-%EC%A7%80%EA%B8%89-%EC%A0%9C%ED%95%9C%EA%B3%BC-%EB%B0%98%ED%99%98%C2%B7%EC%B6%94%EA%B0%80/">해설</a></td></tr>
+<tr><th>방송 캡처·포스터·기사 사용</th><td data-l="왜 문제인가">출처를 밝혀도 영리 목적의 무단 전재는 침해로 본 판결이 있습니다.</td><td data-l="이렇게 바꿉니다">직접 만든 표와 사진을 쓰고, 기사는 링크와 짧은 인용만</td><td data-l="근거">저작권법<br><a href="https://www.copyright.or.kr/gov/nuri/view.do?brdctsno=16673">판결 소개</a></td></tr>
+<tr><th>제휴 링크로 수수료 받기</th><td data-l="왜 문제인가">대가 관계를 숨기거나 애매하게 쓰면 기만 광고가 될 수 있습니다.</td><td data-l="이렇게 바꿉니다">제목이나 첫 부분에 “수수료를 받습니다”라고 분명히 표시</td><td data-l="근거">표시광고법<br><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=259681">공정위 지침</a></td></tr>
+<tr><th>수익을 앞세운 강의 판매</th><td data-l="왜 문제인가">부풀린 수익 표현은 과장광고가 될 수 있습니다. 관련 피해구제 신청은 2024년 11건에서 2025년 42건으로 늘었습니다.</td><td data-l="이렇게 바꿉니다">수익 보장 문구를 쓰지 않고, 실적은 기간과 조건을 함께 표시</td><td data-l="근거">표시광고법<br><a href="https://www.wikitree.co.kr/articles/1164917">소비자원 통계 보도</a></td></tr>
+<tr><th>가족 명의 계정, 블로그 매매</th><td data-l="왜 문제인가">네이버 약관은 계정의 판매·대여와 타인 사용 허락을 금지합니다. 계정이 정지될 수 있습니다.</td><td data-l="이렇게 바꿉니다">본인 또는 법인 계정만 운영</td><td data-l="근거">플랫폼 이용약관<br><a href="https://www.i-boss.co.kr/ab-6141-72912">약관 해설</a></td></tr>
+<tr><th>광고 수익 세금</th><td data-l="왜 문제인가">계속 발생하는 광고 수입은 사업소득으로 신고해야 합니다.</td><td data-l="이렇게 바꿉니다">수익이 생기는 시점에 세무사와 사업자 유형 확인</td><td data-l="근거">소득세법<br><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7802">국세청 안내</a></td></tr>
+</tbody></table>
+<p style="margin-top:24px;color:var(--soft)">참고로 AI를 글쓰기 도구로 쓰는 개인에게는 AI 기본법의 표시 의무가 없습니다(<a href="https://www.newsis.com/view/NISX20260121_0003485509">보도</a>). 의무는 AI 서비스를 제공하는 사업자에게 있습니다.</p>
+</div></section>
+
+<style>
+.deep{background:var(--blue);color:#fff}.deep h2::before{background:#fff}.deep h2+p{color:#DDE1F1}
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.steps li{background:var(--navy);padding:22px 18px}
+.steps li.g{background:#fff;color:var(--navy)}
+.steps p{font-size:15.5px;margin-top:8px;line-height:1.6;color:#C6CCE4}.steps .g p{color:var(--soft)}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="deep"><div class="w">
+<h2>우리 사업에 맞게 고친 모델</h2>
+<p>흰 칸 두 개가 영상 모델에 없던 안전장치입니다.</p>
+<ol class="steps">
+<li><h3>고객 질문</h3><p>이슈 검색어 대신 고객이 실제로 묻는 질문에서 시작합니다.</p></li>
+<li class="g"><h3>초안과 검수</h3><p>AI가 초안을 쓰고 사람이 출처, 저작권, 실제 경험을 확인합니다.</p></li>
+<li class="g"><h3>광고 여부 판단</h3><p>연락처나 상담 유도가 있으면 업종별 심의와 표시 의무를 먼저 거칩니다.</p></li>
+<li><h3>채널별 발행</h3><p>홈페이지 글을 기준으로 블로그와 짧은 영상에 맞게 다시 씁니다.</p></li>
+<li><h3>내 사업 고객</h3><p>조회수보다 문의와 상담 건수로 성과를 봅니다.</p></li>
+</ol></div></section>
+
+<style>
+.qs{margin:32px 0 0;padding:0;list-style:none}
+.qs li{padding:18px 0;border-top:1px solid var(--line)}.qs p{color:var(--soft);margin-top:4px}
+form{background:var(--tint);padding:28px;margin-top:36px;display:grid;gap:14px}
+label{font-weight:600;display:grid;gap:6px}
+select,textarea,input{font-family:inherit;font-size:16px;line-height:1.6;width:100%;padding:11px 12px;border:1px solid #8E98BF;background:#fff;color:var(--navy);border-radius:0}
+textarea{min-height:130px;resize:vertical}
+button{font-family:inherit;font-weight:600;font-size:17px;line-height:1;background:var(--blue);color:#fff;border:0;padding:17px 26px;min-height:50px;cursor:pointer;justify-self:start}
+button:hover{background:var(--navy)}#msg{min-height:1.7em;font-size:15px}
+footer{background:var(--navy);color:#C6CCE4;padding-block:44px;font-size:15px}footer .logo{color:#fff;margin-bottom:18px}footer p+p{margin-top:8px}
+</style>
+<section><div class="w">
+<h2>함께 발전시킬 질문</h2>
+<p>정답이 정해진 문서가 아닙니다. 각자의 사업과 경험을 기준으로 의견을 더해 주세요.</p>
+<ul class="qs">
+<li><h3>우리 고객이 가장 자주 묻는 질문은 무엇인가요?</h3><p>첫 글의 주제가 됩니다. 실제로 들은 질문 3개면 충분합니다.</p></li>
+<li><h3>모인 방문자를 어떤 상품이나 서비스로 연결할까요?</h3><p>광고비, 제휴, 지식 판매, 내 사업 가운데 무엇이 중심인지 정합니다.</p></li>
+<li><h3>계속 쓰일 계산기나 서식으로 무엇을 만들 수 있을까요?</h3><p>한 번 만들어 두면 꾸준히 찾는 도구가 후보입니다.</p></li>
+<li><h3>우리 업종에서 먼저 확인할 규제는 무엇인가요?</h3><p>금융, 의료, 부동산, 교육은 광고 기준이 서로 다릅니다.</p></li>
+<li><h3>4주 동안 작게 시험한다면 무엇으로 성공을 판단할까요?</h3><p>글 수, 문의 수, 상담 수처럼 셀 수 있는 기준을 정합니다.</p></li>
+</ul>
+<form id="f"><h3>의견을 써서 단톡방에 붙여 넣기</h3>
+<label for="who">이름<input id="who" autocomplete="off"></label>
+<label for="q">어떤 질문에 대한 의견인가요?<select id="q"></select></label>
+<label for="op">의견<textarea id="op"></textarea></label>
+<button>의견 복사하기</button><div id="msg" role="status">쓴 내용은 어디에도 전송되지 않습니다. 복사해서 공유해 주세요.</div></form>
+</div></section>
+</main>
+<footer><div class="w"><div class="logo"><svg viewBox="0 0 143 277" fill="#fff" aria-hidden="true"><path d="M143 24 L102 0 L0 60 L0 110 Z"/><path d="M121 54 L80 78 L81 206 L123 180 Z"/><path d="M61 88 L21 112 L22 253 L64 277 Z"/></svg><span>The Oracle Partners</span></div>
+<p>디오라클파트너스 PM 고영권 · 010-4860-3087 · theoracle95091@gmail.com</p>
+<p>내부 기획 논의를 위한 초안이며 법률·세무 자문이 아닙니다. 실제로 적용하기 전에 원문과 담당 전문가를 통해 확인해 주세요. 영상의 저작권은 해당 채널에 있습니다.</p></div></footer>
+<script>{
+const $=i=>document.getElementById(i),q=$('q'),op=$('op'),who=$('who'),msg=$('msg');
+[...document.querySelectorAll('.qs h3')].map(e=>e.textContent).concat('그 밖의 의견').forEach(t=>q.add(new Option(t,t)));
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({a:who.value,b:q.value,c:op.value}));
+const start=d=>{if(d?.c||d?.a){who.value=d.a||'';q.value=d.b;op.value=d.c||''}};
+hot?.ready?hot.ready(start):start(hot?.data);
+$('f').addEventListener('submit',async e=>{e.preventDefault();
+if(!op.value.trim()){msg.textContent='의견을 먼저 적어 주세요.';op.focus();return}
+const s=`[수익화 영상 분석 초안 의견]\n${who.value.trim()?'이름: '+who.value.trim()+'\n':''}질문: ${q.value}\n의견: ${op.value.trim()}`;
+try{await navigator.clipboard.writeText(s);msg.textContent='복사했습니다. 단톡방에 붙여 넣어 주세요.'}
+catch{op.select();msg.textContent='자동 복사가 막혀 있습니다. 선택된 글을 직접 복사해 주세요.'}});
+}</script>
+</body></html>
